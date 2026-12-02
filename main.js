@@ -15,11 +15,14 @@ const INSTRUMENTS = [
 
 // Look up each instrument's elements and load its sound once
 const instruments = INSTRUMENTS.map(function (instrument) {
-    return {
-        checkbox: document.querySelector(instrument.checkbox),
-        timing: document.querySelector(instrument.timing),
-        sound: new Audio(instrument.sound),
-    };
+    const checkbox = document.querySelector(instrument.checkbox);
+    const timing = document.querySelector(instrument.timing);
+    // Give each timing box a hint and a name for screen readers
+    // ("kick-drum timing"), taken from its checkbox's label
+    const label = document.querySelector(`label[for="${checkbox.id}"]`);
+    timing.placeholder = 'e.g. 1, 2.5, 4';
+    timing.setAttribute('aria-label', `${label.textContent} timing`);
+    return { checkbox, timing, sound: new Audio(instrument.sound) };
 });
 
 const beatDisplay = document.querySelector('h1');
@@ -27,11 +30,22 @@ const metronome = document.querySelector('#metronome');
 const tick = new Audio('sounds/tick.mp3');
 const tock = new Audio('sounds/tock.mp3');
 
-// Play a sound from the start
+// Play a sound from the start. Rewinding is quicker than load(), which
+// fetched the file again on every hit. Browsers block sound until the
+// visitor clicks the page once; catch() keeps those blocked attempts from
+// filling the console with errors.
 function play(sound) {
-    sound.load();
-    sound.play();
+    sound.currentTime = 0;
+    sound.play().catch(function () {});
 }
+
+// The swinging arm only moves while the metronome is on
+const metronomeArm = document.querySelector('.arm');
+function updateArm() {
+    metronomeArm.classList.toggle('swinging', metronome.checked);
+}
+metronome.addEventListener('change', updateArm);
+updateArm();
 
 // "1, 2.5, 4.75" => [1, 2.5, 4.75]
 function parseTimings(text) {
