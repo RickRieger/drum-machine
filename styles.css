@@ -2,22 +2,22 @@
   box-sizing: border-box;
 }
 
+/* min-height (not height) lets the page grow and scroll when it is taller
+   than the window, instead of the top being cut off */
 body {
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
-  justify-content: center;
-  margin: none;
+  margin: 0;
+  padding: 16px;
   flex-direction: column;
   background-color: #81b29a;
 }
 
 .tip {
-  margin-top: ;
   font-style: italic;
   font-weight: bold;
   font-family: 'Courier New', Courier, monospace;
-  margin-top: 200px;
 }
 
 .metronome {
@@ -75,11 +75,17 @@ body {
   border-bottom-right-radius: 10px;
   left: 165px;
   transform-origin: bottom center;
-  animation: tick 1100ms ease-in-out infinite;
 }
 
-@media only screen and (max-width: 800px) {
-  .tip {
-    margin-top: 300px;
+/* One swing left and right takes two beats (2 x 600ms), so the arm stays
+   in time with the ticks. main.js adds .swinging while the metronome is on. */
+.arm.swinging {
+  animation: tick 1200ms ease-in-out infinite;
+}
+
+/* Narrow screens: shrink the metronome drawing so it fits */
+@media only screen and (max-width: 400px) {
+  .metronome {
+    zoom: 0.85;
   }
 }

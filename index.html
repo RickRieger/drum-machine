@@ -5,11 +5,11 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
     <title>Drum Machine</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=2026-12-02">
 </head>
 <body>
     <div class="tip">
@@ -18,7 +18,8 @@
   
     <div >
         <p>There are 8 beats in the loop.</p>
-        <p>Example values are: 1, 2.3, 4.5, 6, 7.8 and so on...</p>
+        <p>Each beat splits into quarters: 1, 1.25, 1.5, 1.75, 2 ... up to 8.75.</p>
+        <p>Example: 1, 2.5, 4.75, 6</p>
         <p>Values must be separated by a comma.</p>
         <p>Source code for this project can be found <a href="https://github.com/RickRieger/drum-machine" target="_blank">here</a></p>
         
@@ -36,21 +37,21 @@
         
         <div>
             <input type="checkbox" id="metronome" name="metronome" value="metronome" >
-            <label for="vehicle1">metronome</label><br>
+            <label for="metronome">metronome</label><br>
         </div>
         <div>
             <input type="checkbox" id="kick" name="kick" value="kick">
-            <label for="kick-drum">kick-drum</label><br>
+            <label for="kick">kick-drum</label><br>
             <input id="kick-drum-timing">
         </div>
         <div>
             <input type="checkbox" id="snare" name="snare" value="snare">
-            <label for="snare-drum">snare-drum</label><br>
+            <label for="snare">snare-drum</label><br>
             <input id="snare-drum-timing">
         </div>
         <div>
             <input type="checkbox" id="highHat" name="high-hat" value="high-hat">
-            <label for="high-hat">high-hat</label><br>
+            <label for="highHat">high-hat</label><br>
             <input id="high-hat-timing"><br>
         </div>
         <div>
@@ -85,6 +86,6 @@
         </div>
         
     </div>
-    <script src="main.js"></script>
+    <script src="main.js?v=2026-12-02"></script>
 </body>
 </html>
