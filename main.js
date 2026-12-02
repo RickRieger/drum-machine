@@ -91,13 +91,13 @@ function update() {
         h1.innerText = count;
     }
 
-    if (metronome.checked && (count % 1) === 0){
-        tick.load();
-        tick.play();
-    }
+    // tick on beats 1-7, tock on beat 8 (the last beat of the loop)
     if (metronome.checked && count === 8){
         tock.load();
         tock.play();
+    } else if (metronome.checked && (count % 1) === 0){
+        tick.load();
+        tick.play();
     }
 
 
