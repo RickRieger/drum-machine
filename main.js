@@ -38,15 +38,17 @@ const flute1Input = document.querySelector('#flute1-timing');
 const flute2Input = document.querySelector('#flute2-timing');
 const turkishDrumInput = document.querySelector('#turkishDrum-timing');
 
-let count = 0;
+// Each update moves a quarter of a beat: 1, 1.25, 1.5, 1.75, 2, ... 8.75,
+// then back to 1. Starting at 0.75 makes the first update land on 1.
+let count = 0.75;
 
 function update() {
 
     // This counting allows for syncopated events to occur.
     count += .25;
     console.log(count);
-    if (count === 8.75){
-        count = .75;
+    if (count > 8.75){
+        count = 1;
     };
 
     // input values => arrays of strings => arrays of numbers.
